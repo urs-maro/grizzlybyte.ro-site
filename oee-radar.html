@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="ro">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>OEE Radar | GrizzlyByte Solutions</title>
+    <meta name="description" content="Vezi în timp real ce mașină produce, care merge lent și care stă, cu motivul opririi. Pentru injecție și termoformare.">
+    <link rel="icon" type="image/webp" sizes="685x685" href="assets/img/avatar.webp">
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/Inter.css">
+    <link rel="stylesheet" href="assets/css/Inter%20Tight.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+        <div class="container"><a class="navbar-brand" href="index.html">GrizzlyByte Solutions</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#meniu"><span class="visually-hidden">Deschide meniul</span><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="meniu">
+                <ul class="navbar-nav ms-auto me-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html#calculator">Cât pierzi</a></li>
+                    <li class="nav-item dropdown"><a data-bs-toggle="dropdown" aria-expanded="false" class="dropdown-toggle nav-link" href="#">Soluții </a>
+                        <div class="dropdown-menu"><a class="dropdown-item" href="oee-radar.html">OEE Radar</a><a class="dropdown-item" href="instructiuni-de-lucru.html">Instrucțiuni de lucru</a><a class="dropdown-item" href="signage.html">Signage</a></div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#pilot">Pilot</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#intrebari">Întrebări</a></li>
+                </ul><a class="btn btn-primary" role="button" href="#contact">Vreau o demonstrație</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header class="erou-produs">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <p class="citat">OEE Radar, soluție custom</p>
+                        <h1>Știi în câteva minute că o mașină stă. Și de ce.</h1>
+                        <p class="lead lead my-4">Fiecare mașină își arată starea pe TV, pe telefon și pe PC. Nu mai aștepți raportul de a doua zi.</p><a class="btn btn-primary" role="button" href="#contact">Vreau o demonstrație</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="ecran"><span class="fw-bold">Hala 1, tura 06–14</span>
+                            <div class="masina"><span>Presa 1</span>
+                                <div class="bara"><span style="width:62%" class="seg p"></span><span style="width:9%" class="seg l"></span><span style="width:29%" class="seg p"></span></div><span class="mic">Produce</span>
+                            </div>
+                            <div class="masina"><span>Presa 2</span>
+                                <div class="bara"><span style="width:38%" class="seg p"></span><span style="width:7%" class="seg o"></span><span style="width:55%" class="seg p"></span></div><span class="mic">Produce</span>
+                            </div>
+                            <div class="masina"><span>Presa 3</span>
+                                <div class="bara"><span style="width:86%" class="seg p"></span><span style="width:14%" class="seg o"></span></div><span class="mic alarma">Oprită de 41 de minute: lipsă material</span>
+                            </div>
+                            <div class="masina"><span>Presa 4</span>
+                                <div class="bara"><span style="width:71%" class="seg p"></span><span style="width:29%" class="seg l"></span></div><span class="mic">Merge mai lent decât ciclul ideal</span>
+                            </div>
+                            <div class="legenda mt-3"><span class="leg"><span class="seg p"></span>Produce</span><span class="leg"><span class="seg l"></span>Lentă</span><span class="leg"><span class="seg o"></span>Oprită</span></div>
+                        </div>
+                        <p class="nota mt-2 mb-0">Ilustrație cu date demonstrative.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="cum" class="banda">
+            <div class="container">
+                <h2 class="mb-5">De la mașină la telefonul tău</h2>
+                <ul class="flux">
+                    <li><span class="titlu-pas">Mașina face un ciclu</span>Luăm un semnal electric care apare o dată la fiecare ciclu, de exemplu la deschiderea matriței.</li>
+                    <li><span class="titlu-pas">Modulul numără</span>Un modul industrial Advantech ADAM ține numărătoarea, fără să intervină operatorul.</li>
+                    <li><span class="titlu-pas">Serverul verifică</span>Citește contoarele o dată pe secundă și decide dacă mașina produce, merge lent sau stă.</li>
+                    <li><span class="titlu-pas">Tu afli</span>Starea apare pe ecrane. Dacă oprirea trece de pragul ales de tine, primești email.</li>
+                </ul>
+            </div>
+        </section>
+        <section id="motive" class="banda pt-0">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-5">
+                        <h2>Două motive, aproape două treimi din timpul pierdut</h2>
+                        <p class="lat">Operatorul alege motivul dintr-o listă. La final vezi un clasament și știi ce merită rezolvat întâi.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="motive">
+                            <div class="motiv"><span>Lipsă material</span>
+                                <div class="sina"><span style="width:100%" class="umplere important"></span></div><span class="fw-bold">140 min</span>
+                            </div>
+                            <div class="motiv"><span>Schimbare matriță</span>
+                                <div class="sina"><span style="width:68%" class="umplere important"></span></div><span class="fw-bold">95 min</span>
+                            </div>
+                            <div class="motiv"><span>Reglaj</span>
+                                <div class="sina"><span style="width:43%" class="umplere"></span></div><span class="fw-bold">60 min</span>
+                            </div>
+                            <div class="motiv"><span>Defect tehnic</span>
+                                <div class="sina"><span style="width:32%" class="umplere"></span></div><span class="fw-bold">45 min</span>
+                            </div>
+                            <div class="motiv"><span>Lipsă operator</span>
+                                <div class="sina"><span style="width:14%" class="umplere"></span></div><span class="fw-bold">20 min</span>
+                            </div>
+                        </div>
+                        <p class="nota mt-3 mb-0">Exemplu cu date demonstrative, 360 de minute în total.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="arhitectura" class="banda pt-0">
+            <div class="container">
+                <h2>Arhitectura, pe scurt</h2>
+                <p class="lat sters mb-5">Datele pleacă de la mașină și rămân în rețeaua ta.</p>
+                <div class="arhi">
+                    <div class="strat hala">
+                        <h3>În hală</h3>
+                        <p class="strat-sub">Culegerea datelor</p>
+                        <ul>
+                            <li>Semnal de ciclu de la fiecare mașină</li>
+                            <li>Module Advantech ADAM, legate prin Ethernet</li>
+                            <li>Citire prin Modbus TCP, o dată pe secundă</li>
+                        </ul>
+                    </div>
+                    <div class="strat server">
+                        <h3>Pe server</h3>
+                        <p class="strat-sub">Calcul și istoric</p>
+                        <ul>
+                            <li>Ubuntu, cu bază de date PostgreSQL</li>
+                            <li>Serviciu separat pentru culegere, ca datele să nu depindă de pagina web</li>
+                            <li>Backup zilnic, pe server sau într-un folder din rețea</li>
+                        </ul>
+                    </div>
+                    <div class="strat oameni">
+                        <h3>La oameni</h3>
+                        <p class="strat-sub">Afișare și alertare</p>
+                        <ul>
+                            <li>Pagină web live, pe PC și telefon</li>
+                            <li>Aplicație Android pentru televizoare</li>
+                            <li>Alarme și rapoarte, prin serverul tău de email</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="lat mt-4 mb-0"><span class="fw-bold">Ce adaptăm pentru tine:</span> mașinile și semnalele lor, halele, turele, pragurile de alarmă, motivele de oprire și rapoartele.</p>
+            </div>
+        </section>
+        <section class="roluri banda">
+            <div class="container">
+                <h2 class="mb-5">Ce primește fiecare</h2>
+                <div class="row gx-lg-5 gy-5">
+                    <div class="col-lg-4">
+                        <h3>Șef de schimb</h3>
+                        <p class="mb-0">Opririle din tură, cu durată și motiv, plus prognoza: câte cicluri vor fi la final în ritmul de acum.</p>
+                    </div>
+                    <div class="col-lg-4">
+                        <h3>Manager de producție</h3>
+                        <p class="mb-0">Rapoarte pe tură, zi, săptămână și lună. Compari ture, hale și mașini, în PDF sau Excel.</p>
+                    </div>
+                    <div class="col-lg-4">
+                        <h3>Manager general sau patron</h3>
+                        <p class="mb-0">Raportul comparat cu perioada anterioară și capacitatea pe care nu o folosești.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="nevoie" class="pilot banda">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <h2>Ce îți trebuie ca să pornești</h2>
+                        <p class="lat my-4">De implementare ne ocupăm noi: verificăm totul la prima vizită, adaptăm, instalăm și pornim. Mașinile pot fi vechi, dacă dau un semnal la fiecare ciclu.</p><a class="btn btn-primary" role="button" href="#contact">Discutăm un pilot</a>
+                    </div>
+                    <div class="col-lg-7">
+                        <ul class="pasi">
+                            <li><span class="titlu-pas">Un semnal de ciclu</span>Un contact sau o ieșire a mașinii. Legătura o face tehnicianul sau electricianul tău, iar noi îi spunem ce semnal ne trebuie.</li>
+                            <li><span class="titlu-pas">Module de achiziție</span>Advantech ADAM-6050 sau ADAM-6051, legate la rețea. Mai multe mașini pot sta pe același modul.</li>
+                            <li><span class="titlu-pas">Un server în rețeaua ta</span>Un calculator sau o mașină virtuală cu Ubuntu.</li>
+                            <li><span class="titlu-pas">Un ecran</span>Televizor cu Android TV, telefon sau orice PC cu browser.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="intrebari" class="banda">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-4">
+                        <h2>Întrebări frecvente</h2>
+                    </div>
+                    <div class="col-lg-8"><div class="accordion accordion-flush" id="faq"><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f0" aria-expanded="true" class="accordion-button" data-bs-target="#f0" data-bs-toggle="collapse" type="button">Ce intră în calculul OEE?</button></h3><div class="accordion-collapse collapse show" data-bs-parent="#faq" id="f0"><div class="accordion-body">Disponibilitatea și performanța. Rebuturile nu se înregistrează încă, deci calitatea nu intră în calcul.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f1" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f1" data-bs-toggle="collapse" type="button">Ce fac când schimb matrița?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f1"><div class="accordion-body">Ciclul ideal se setează pe mașină. Când noul reper are alt timp, îl modifici din Administrare.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f2" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f2" data-bs-toggle="collapse" type="button">Merge și pe alte tipuri de mașini?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f2"><div class="accordion-body">E gândit pentru injecție și termoformare. Pentru altceva verificăm întâi dacă există un semnal clar la fiecare ciclu.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f3" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f3" data-bs-toggle="collapse" type="button">Pot avea mai multe hale?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f3"><div class="accordion-body">Da. Fiecare hală are turele ei și oamenii ei care primesc alarmele. Raportul le poate aduna pe toate.</div></div></div></div></div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="contact banda">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <h2>Spune-ne ce te doare în producție</h2>
+                        <p class="lat fs-5">Scrie-ne câte mașini ai și ce ai vrea să afli despre ele. Vorbești direct cu omul care construiește soluțiile.</p>
+                        <p class="mb-1">Preferi emailul?</p>
+                        <p class="mb-0"><a href="mailto:contact@grizzlybyte.ro" class="adresa">contact@grizzlybyte.ro</a></p>
+                    </div>
+                    <div class="col-lg-7">
+                        <form id="formular">
+                            <div class="row g-3">
+                                <div class="col-sm-6"><label class="form-label" for="nume">Nume</label><input class="form-control" type="text" id="nume" name="nume" autocomplete="name" maxlength="100" required=""></div>
+                                <div class="col-sm-6"><label class="form-label" for="firma">Firmă (opțional)</label><input class="form-control" type="text" id="firma" name="firma" autocomplete="organization" maxlength="100"></div>
+                                <div class="col-sm-6"><label class="form-label" for="email">Email</label><input class="form-control" type="email" id="email" name="email" autocomplete="email" maxlength="150" required=""></div>
+                                <div class="col-sm-6"><label class="form-label" for="telefon">Telefon (opțional)</label><input class="form-control" type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="30"></div>
+                                <div class="col-12"><label class="form-label" for="mesaj">Mesaj</label><textarea class="form-control" id="mesaj" name="mesaj" rows="5" maxlength="5000" required=""></textarea></div>
+                            </div>
+                            <div aria-hidden="true" class="capcana"><label class="form-label" for="cod_intern">Nu completa acest câmp</label><input class="form-control" type="text" id="cod_intern" name="cod_intern" autocomplete="off" tabindex="-1"></div>
+                            <p class="mt-3 mb-3"><a href="confidentialitate.html" class="text-reset">Cum folosim datele tale</a></p><button class="btn btn-dark" type="submit">Trimite mesajul</button>
+                            <p id="stare" aria-live="polite" class="mt-3 mb-0 fw-semibold"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="py-4">
+        <div class="container d-flex flex-wrap justify-content-between gap-3">
+            <div>
+                <div class="fw-bold"><span>GrizzlyByte Solutions</span></div>
+                <div class="mic-subsol"><span>CREȚU I.P. IONUȚ ÎNTREPRINDERE INDIVIDUALĂ</span></div>
+                <div class="mic-subsol"><span>CUI 55557417, Registrul Comerțului F2026043109007</span></div><a href="mailto:contact@grizzlybyte.ro">contact@grizzlybyte.ro</a>
+            </div>
+            <div class="d-flex flex-wrap gap-3"><a href="oee-radar.html">OEE Radar</a><a href="instructiuni-de-lucru.html">Instrucțiuni de lucru</a><a href="signage.html">Signage</a><a href="confidentialitate.html#firma">Datele firmei</a><a href="confidentialitate.html">Confidențialitate</a></div>
+        </div>
+    </footer>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/site.js"></script>
+</body>
+
+</html>
