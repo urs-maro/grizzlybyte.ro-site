@@ -55,7 +55,7 @@
                 <ul class="flux">
                     <li><span class="titlu-pas">Se încarcă</span>Ingineria pune instrucțiunea de lucru, iar Calitatea pe cea de control și criteriile clientului. Totul în PDF.</li>
                     <li><span class="titlu-pas">Se versionează</span>Noua versiune o înlocuiește pe cea veche. Istoricul rămâne pe server.</li>
-                    <li><span class="titlu-pas">Ajunge la post</span>Tableta verifică o dată pe minut dacă s-a schimbat ceva și marchează documentul ca nou.</li>
+                    <li><span class="titlu-pas">Ajunge la post</span>Tableta primește singură schimbările și marchează documentul ca nou.</li>
                     <li><span class="titlu-pas">Se deschide</span>Operatorul alege piesa și apasă pe documentul de care are nevoie.</li>
                 </ul>
             </div>
@@ -88,7 +88,7 @@
                         <p class="strat-sub">Tableta operatorului</p>
                         <ul>
                             <li>Aplicație Android, pe tot ecranul</li>
-                            <li>Fiecare tabletă are propria cheie și trebuie aprobată</li>
+                            <li>Doar tabletele aprobate au acces</li>
                             <li>Setări și actualizări trimise de la distanță</li>
                         </ul>
                     </div>
@@ -96,9 +96,9 @@
                         <h3>Pe server</h3>
                         <p class="strat-sub">Documente și reguli</p>
                         <ul>
-                            <li>Ubuntu, cu server web și bază de date</li>
+                            <li>Aplicația și baza de date, în rețeaua ta</li>
                             <li>PDF-urile și istoricul versiunilor</li>
-                            <li>Acces doar din rețelele pe care le permiți</li>
+                            <li>Acces limitat, după regulile firmei tale</li>
                             <li>Backup zilnic</li>
                         </ul>
                     </div>
@@ -145,7 +145,7 @@
                         <ul class="pasi">
                             <li><span class="titlu-pas">Tablete cu Android 8 sau mai nou</span>Cititorul de coduri nu e obligatoriu.</li>
                             <li><span class="titlu-pas">Wi-Fi în hală</span>Tabletele au nevoie doar de rețeaua internă, nu și de internet.</li>
-                            <li><span class="titlu-pas">Un server în rețeaua ta</span>Un calculator sau o mașină virtuală cu Ubuntu.</li>
+                            <li><span class="titlu-pas">Un server în rețeaua ta</span>Un calculator sau o mașină virtuală. Îți spunem noi ce configurație e potrivită.</li>
                             <li><span class="titlu-pas">Documentele în PDF</span>Cele pe care le folosești deja.</li>
                         </ul>
                     </div>
@@ -158,7 +158,7 @@
                     <div class="col-lg-4">
                         <h2>Întrebări frecvente</h2>
                     </div>
-                    <div class="col-lg-8"><div class="accordion accordion-flush" id="faq"><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f0" aria-expanded="true" class="accordion-button" data-bs-target="#f0" data-bs-toggle="collapse" type="button">Am nevoie de cititor de coduri?</button></h3><div class="accordion-collapse collapse show" data-bs-parent="#faq" id="f0"><div class="accordion-body">Nu. Operatorul alege piesa din listă sau îi scrie codul. Dacă tableta are cititor compatibil, poate și să scaneze.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f1" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f1" data-bs-toggle="collapse" type="button">Merge pe tabletele pe care le am deja?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f1"><div class="accordion-body">Dacă au Android 8 sau mai nou, facem întâi o probă pe una dintre ele. Aplicația a fost construită pe tablete industriale Zebra.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f2" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f2" data-bs-toggle="collapse" type="button">Ce se întâmplă dacă pică rețeaua?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f2"><div class="accordion-body">Tableta anunță că serverul nu răspunde și reia singură legătura. Documentele stau pe server, deci ai nevoie de rețea ca să le deschizi.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f3" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f3" data-bs-toggle="collapse" type="button">Pot ieși operatorii din aplicație?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f3"><div class="accordion-body">Tableta se poate bloca să ruleze doar aplicația. Blocarea se activează o singură dată, prin cablu USB.</div></div></div></div></div>
+                    <div class="col-lg-8"><div class="accordion accordion-flush" id="faq"><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f0" aria-expanded="true" class="accordion-button" data-bs-target="#f0" data-bs-toggle="collapse" type="button">Am nevoie de cititor de coduri?</button></h3><div class="accordion-collapse collapse show" data-bs-parent="#faq" id="f0"><div class="accordion-body">Nu. Operatorul alege piesa din listă sau îi scrie codul. Dacă tableta are cititor compatibil, poate și să scaneze.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f1" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f1" data-bs-toggle="collapse" type="button">Merge pe tabletele pe care le am deja?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f1"><div class="accordion-body">Dacă au Android 8 sau mai nou, facem întâi o probă pe una dintre ele. Aplicația a fost construită pentru tablete industriale.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f2" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f2" data-bs-toggle="collapse" type="button">Ce se întâmplă dacă pică rețeaua?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f2"><div class="accordion-body">Tableta anunță că serverul nu răspunde și reia singură legătura. Documentele stau pe server, deci ai nevoie de rețea ca să le deschizi.</div></div></div><div class="accordion-item"><h3 class="accordion-header"><button aria-controls="f3" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#f3" data-bs-toggle="collapse" type="button">Pot ieși operatorii din aplicație?</button></h3><div class="accordion-collapse collapse" data-bs-parent="#faq" id="f3"><div class="accordion-body">Tableta se poate bloca să ruleze doar aplicația. Blocarea o activăm noi, la instalare.</div></div></div></div></div>
                 </div>
             </div>
         </section>

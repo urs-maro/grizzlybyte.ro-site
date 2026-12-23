@@ -63,8 +63,8 @@
                 <h2 class="mb-5">De la mașină la telefonul tău</h2>
                 <ul class="flux">
                     <li><span class="titlu-pas">Mașina face un ciclu</span>Luăm un semnal electric care apare o dată la fiecare ciclu, de exemplu la deschiderea matriței.</li>
-                    <li><span class="titlu-pas">Modulul numără</span>Un modul industrial Advantech ADAM ține numărătoarea, fără să intervină operatorul.</li>
-                    <li><span class="titlu-pas">Serverul verifică</span>Citește contoarele o dată pe secundă și decide dacă mașina produce, merge lent sau stă.</li>
+                    <li><span class="titlu-pas">Modulul numără</span>Un modul industrial de achiziție ține numărătoarea, fără să intervină operatorul.</li>
+                    <li><span class="titlu-pas">Serverul verifică</span>Citește contoarele în timp real și decide dacă mașina produce, merge lent sau stă.</li>
                     <li><span class="titlu-pas">Tu afli</span>Starea apare pe ecrane. Dacă oprirea trece de pragul ales de tine, primești email.</li>
                 </ul>
             </div>
@@ -109,16 +109,16 @@
                         <p class="strat-sub">Culegerea datelor</p>
                         <ul>
                             <li>Semnal de ciclu de la fiecare mașină</li>
-                            <li>Module Advantech ADAM, legate prin Ethernet</li>
-                            <li>Citire prin Modbus TCP, o dată pe secundă</li>
+                            <li>Module industriale de achiziție, legate la rețea</li>
+                            <li>Citire automată, în timp real</li>
                         </ul>
                     </div>
                     <div class="strat server">
                         <h3>Pe server</h3>
                         <p class="strat-sub">Calcul și istoric</p>
                         <ul>
-                            <li>Ubuntu, cu bază de date PostgreSQL</li>
-                            <li>Serviciu separat pentru culegere, ca datele să nu depindă de pagina web</li>
+                            <li>Aplicația și baza de date, în rețeaua ta</li>
+                            <li>Datele se culeg și când nu se uită nimeni la ecran</li>
                             <li>Backup zilnic, pe server sau într-un folder din rețea</li>
                         </ul>
                     </div>
@@ -164,8 +164,8 @@
                     <div class="col-lg-7">
                         <ul class="pasi">
                             <li><span class="titlu-pas">Un semnal de ciclu</span>Un contact sau o ieșire a mașinii. Legătura o face tehnicianul sau electricianul tău, iar noi îi spunem ce semnal ne trebuie.</li>
-                            <li><span class="titlu-pas">Module de achiziție</span>Advantech ADAM-6050 sau ADAM-6051, legate la rețea. Mai multe mașini pot sta pe același modul.</li>
-                            <li><span class="titlu-pas">Un server în rețeaua ta</span>Un calculator sau o mașină virtuală cu Ubuntu.</li>
+                            <li><span class="titlu-pas">Module de achiziție</span>Module industriale, legate la rețea. Le alegem după mașinile tale, iar mai multe mașini pot sta pe același modul.</li>
+                            <li><span class="titlu-pas">Un server în rețeaua ta</span>Un calculator sau o mașină virtuală. Îți spunem noi ce configurație e potrivită.</li>
                             <li><span class="titlu-pas">Un ecran</span>Televizor cu Android TV, telefon sau orice PC cu browser.</li>
                         </ul>
                     </div>
