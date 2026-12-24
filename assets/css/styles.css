@@ -100,13 +100,13 @@ footer a{color:var(--text)}
 .foto{position:relative}
 .strat-doi{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .strat-doi.vizibil{opacity:1}
-.urs-contact{margin-top:2rem;aspect-ratio:4/3}
-.urs-contact img{height:100%;object-fit:cover;object-position:50% 14%}
+.urs-contact{margin-top:2rem}
 @media(min-width:992px){.contact textarea{min-height:300px}}
 .anim:not(.gata) :is(.erou,.erou-produs) .container{opacity:0}
 .anim .ascuns{opacity:0;transform:translateY(22px)}
 .anim .ascuns.rama,.anim .ascuns.scena,.anim .ascuns.mozaic{transform:translateY(22px) scale(.975)}
-.anim .ascuns.vazut{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.anim .ascuns.vazut{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .anim .cuvant{display:inline-block;opacity:0;transform:translateY(.55em)}
-.anim .vazut .cuvant{opacity:1;transform:none;transition:opacity .5s ease-out,transform .65s cubic-bezier(.2,.7,.2,1)}
+.anim .vazut .cuvant{opacity:1;transform:none;transition:opacity .6s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}
 @media print{.anim .ascuns,.anim .cuvant{opacity:1!important;transform:none!important}}
+.verde{color:var(--accent);margin-left:.08em}

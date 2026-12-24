@@ -71,7 +71,7 @@
   // titlurile apar cuvânt cu cuvânt, apoi revin la textul simplu
   var titluri = tot('main h1, main h2').filter(function (t) { return !t.children.length && !t.closest('.text-lung'); });
   titluri.forEach(function (t) {
-    var text = t.textContent, pas = t.tagName === 'H1' ? 55 : 40;
+    var text = t.textContent, pas = t.tagName === 'H1' ? 65 : 48;
     t.setAttribute('aria-label', text);
     t.textContent = '';
     text.trim().split(/\s+/).forEach(function (c, i) {
@@ -88,9 +88,9 @@
 
   // restul: texte, liste, carduri, imagini
   var grupuri = [
-    [tot('.erou .col-lg-5 > :not(h1), .erou-produs .col-lg-5 > :not(h1)'), 260],
-    [tot('.erou .scena, .erou-produs .rama:not(.telefon), .erou .nota, .erou-produs .nota').filter(function (e) { return !e.parentElement.closest('.scena') || e.classList.contains('scena'); }), 200],
-    [tot('.erou-produs .scena'), 200],
+    [tot('.erou .col-lg-5 > :not(h1), .erou-produs .col-lg-5 > :not(h1)'), 310],
+    [tot('.erou .scena, .erou-produs .rama:not(.telefon), .erou .nota, .erou-produs .nota').filter(function (e) { return !e.parentElement.closest('.scena') || e.classList.contains('scena'); }), 240],
+    [tot('.erou-produs .scena'), 240],
     [tot('main section:not(.contact) :is(p,h3,.rama,.mozaic,.legatura,.btn,.versiune,.rand,.strat,.flux > li,.pasi > li,.produs li,.accordion-item,.calc .col-6,.calc .col-12)'), 0]
   ];
   var elemente = [];
@@ -108,7 +108,7 @@
     var frati = elemente.filter(function (x) { return x.parentElement === e.parentElement; });
     var loc = frati.indexOf(e);
     var col = e.parentElement.matches('[class*="col-"]') && !e.closest('.erou,.erou-produs') ? Array.prototype.indexOf.call(e.parentElement.parentElement.children, e.parentElement) % 4 : 0;
-    e.style.transitionDelay = e.intarziere + Math.min(loc, 5) * 70 + col * 90 + 'ms';
+    e.style.transitionDelay = e.intarziere + Math.min(loc, 5) * 85 + col * 105 + 'ms';
     e.classList.add('ascuns');
   });
 
@@ -121,7 +121,7 @@
     suma.setAttribute('aria-label', final);
     (function pas(t) {
       if (oprit) { suma.removeAttribute('aria-label'); return; }
-      var p = Math.min(Math.max((t - t0) / 1100, 0), 1), q = 1 - Math.pow(1 - p, 3);
+      var p = Math.min(Math.max((t - t0) / 1300, 0), 1), q = 1 - Math.pow(1 - p, 3);
       suma.textContent = p < 1 ? Math.round(v * q).toLocaleString('ro-RO') + ' lei' : final;
       if (p < 1) requestAnimationFrame(pas); else suma.removeAttribute('aria-label');
     })(t0);
@@ -131,7 +131,7 @@
     if (deodata) { curata(e); return; }
     e.classList.add('vazut');
     if (e === suma) numara();
-    var d = e.simplu ? 1500 : 900 + parseFloat(e.style.transitionDelay || 0);
+    var d = e.simplu ? 1900 : 1100 + parseFloat(e.style.transitionDelay || 0);
     setTimeout(function () { curata(e); }, d);
   }
   function curata(e) {
