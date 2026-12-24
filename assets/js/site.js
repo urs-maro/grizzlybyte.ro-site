@@ -51,3 +51,13 @@
     buton.disabled = false;
   });
 }
+
+// prima pagină: televizorul trece lin între starea mașinilor și graficul turei (se oprește după un minut)
+(function () {
+  var s = document.querySelector('.strat-doi');
+  if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = 0, t = setInterval(function () {
+    s.classList.toggle('vizibil');
+    if (++n >= 12) clearInterval(t);
+  }, 5000);
+})();
