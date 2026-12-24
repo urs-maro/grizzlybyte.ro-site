@@ -10,10 +10,17 @@
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/Inter.css">
     <link rel="stylesheet" href="assets/css/Inter%20Tight.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=1.1">
+    <link rel="stylesheet" href="assets/css/styles.css?v=1.2">
 </head>
 
 <body>
+<script>
+// pregătește animațiile; dacă ceva nu merge, pagina apare oricum după 2 secunde
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('anim');
+  setTimeout(function () { document.documentElement.classList.add('gata'); }, 2000);
+}
+</script>
 <nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
   <div class="container">
     <a class="navbar-brand" href="index.html"><img class="sigla" src="assets/img/urs-mic.webp" width="128" height="128" alt="">GrizzlyByte Solutions</a>
@@ -195,7 +202,7 @@
           <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">E un produs gata făcut?</button></h3><div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Nu. Pornim de la o bază pe care am construit-o deja, ca să nu plătești totul de la zero, și o adaptăm pentru tine. De instalare, reglaje și pornire ne ocupăm noi.</div></div></div>
           <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">Unde ajung datele mele?</button></h3><div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Rămân la tine, pe un server din rețeaua fabricii. Nu le ținem în cloudul nostru.</div></div></div>
           <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Pot începe cu o singură soluție?</button></h3><div id="f4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Da. Fiecare funcționează singură. Începi cu problema care te costă cel mai mult și adaugi restul când ai nevoie.</div></div></div>
-          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">Cât costă?</button></h3><div id="f5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Depinde de câte utilaje, posturi sau ecrane vrei să incluzi și de ce trebuie adaptat. Începem cu o discuție scurtă, apoi venim la fața locului să vedem hala. După vizită primești o ofertă pentru soluție și implementare.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">Cât costă?</button></h3><div id="f5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Depinde de câte utilaje, posturi sau ecrane vrei să incluzi și de ce trebuie adaptat. Începem cu o discuție scurtă, apoi venim la fața locului să vedem hala. După vizită primești o ofertă pentru soluție și implementare. Nu plătești licențe suplimentare pentru sistemul de operare al serverului.</div></div></div>
         </div>
       </div>
     </div>
@@ -210,6 +217,7 @@
         <p class="lat fs-5">Scrie-ne ce vrei să urmărești sau să îmbunătățești și cam câte utilaje, posturi sau ecrane ar intra în proiect. Vorbești direct cu omul care construiește soluțiile.</p>
         <p class="mb-1">Preferi emailul?</p>
         <p class="mb-0"><a class="adresa" href="mailto:contact@grizzlybyte.ro">contact@grizzlybyte.ro</a></p>
+        <div class="rama foto urs-contact"><img src="assets/img/urs-contact.webp" width="678" height="756" alt="Urs grizzly cu căști, care ascultă atent"></div>
       </div>
       <div class="col-lg-7">
         <form id="formular">
@@ -238,7 +246,7 @@
   </div>
 </footer>
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="assets/js/site.js?v=1.1"></script>
+    <script src="assets/js/site.js?v=1.2"></script>
 </body>
 
 </html>

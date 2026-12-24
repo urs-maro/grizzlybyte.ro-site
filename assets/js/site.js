@@ -61,3 +61,94 @@
     if (++n >= 12) clearInterval(t);
   }, 5000);
 })();
+
+// Animațiile la încărcare și la scroll: fiecare element apare o singură dată.
+(function () {
+  var R = document.documentElement;
+  if (!R.classList.contains('anim')) return;
+  var tot = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // titlurile apar cuvânt cu cuvânt, apoi revin la textul simplu
+  var titluri = tot('main h1, main h2').filter(function (t) { return !t.children.length && !t.closest('.text-lung'); });
+  titluri.forEach(function (t) {
+    var text = t.textContent, pas = t.tagName === 'H1' ? 55 : 40;
+    t.setAttribute('aria-label', text);
+    t.textContent = '';
+    text.trim().split(/\s+/).forEach(function (c, i) {
+      if (i) t.appendChild(document.createTextNode(' '));
+      var s = document.createElement('span');
+      s.className = 'cuvant';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = c;
+      s.style.transitionDelay = i * pas + 'ms';
+      t.appendChild(s);
+    });
+    t.simplu = function () { t.textContent = text; t.removeAttribute('aria-label'); t.classList.remove('vazut'); };
+  });
+
+  // restul: texte, liste, carduri, imagini
+  var grupuri = [
+    [tot('.erou .col-lg-5 > :not(h1), .erou-produs .col-lg-5 > :not(h1)'), 260],
+    [tot('.erou .scena, .erou-produs .rama:not(.telefon), .erou .nota, .erou-produs .nota').filter(function (e) { return !e.parentElement.closest('.scena') || e.classList.contains('scena'); }), 200],
+    [tot('.erou-produs .scena'), 200],
+    [tot('main section:not(.contact) :is(p,h3,.rama,.mozaic,.legatura,.btn,.versiune,.rand,.strat,.flux > li,.pasi > li,.produs li,.accordion-item,.calc .col-6,.calc .col-12)'), 0]
+  ];
+  var elemente = [];
+  grupuri.forEach(function (g) {
+    g[0].forEach(function (e) {
+      if (e.closest('.text-lung') || elemente.indexOf(e) >= 0) return;
+      if (e.parentElement.closest('.strat,.accordion-item,.mozaic,.scena,.flux > li,.pasi > li')) return;
+      e.intarziere = g[1];
+      elemente.push(e);
+    });
+  });
+  elemente = elemente.filter(function (e) { return !elemente.some(function (p) { return p !== e && p.contains(e); }); });
+  elemente.forEach(function (e) {
+    // elementele alăturate pornesc pe rând
+    var frati = elemente.filter(function (x) { return x.parentElement === e.parentElement; });
+    var loc = frati.indexOf(e);
+    var col = e.parentElement.matches('[class*="col-"]') && !e.closest('.erou,.erou-produs') ? Array.prototype.indexOf.call(e.parentElement.parentElement.children, e.parentElement) % 4 : 0;
+    e.style.transitionDelay = e.intarziere + Math.min(loc, 5) * 70 + col * 90 + 'ms';
+    e.classList.add('ascuns');
+  });
+
+  // suma din calculator urcă până la valoarea ei
+  var suma = document.getElementById('suma'), oprit = false;
+  if (suma) tot('.calc input').forEach(function (i) { i.addEventListener('input', function () { oprit = true; }); });
+  function numara() {
+    var final = suma.textContent, v = Number(final.replace(/[^0-9]/g, '')), t0 = performance.now();
+    if (!v) return;
+    suma.setAttribute('aria-label', final);
+    (function pas(t) {
+      if (oprit) { suma.removeAttribute('aria-label'); return; }
+      var p = Math.min(Math.max((t - t0) / 1100, 0), 1), q = 1 - Math.pow(1 - p, 3);
+      suma.textContent = p < 1 ? Math.round(v * q).toLocaleString('ro-RO') + ' lei' : final;
+      if (p < 1) requestAnimationFrame(pas); else suma.removeAttribute('aria-label');
+    })(t0);
+  }
+
+  function arata(e, deodata) {
+    if (deodata) { curata(e); return; }
+    e.classList.add('vazut');
+    if (e === suma) numara();
+    var d = e.simplu ? 1500 : 900 + parseFloat(e.style.transitionDelay || 0);
+    setTimeout(function () { curata(e); }, d);
+  }
+  function curata(e) {
+    if (e.simplu) { e.simplu(); return; }
+    e.classList.remove('ascuns', 'vazut');
+    e.style.transitionDelay = '';
+  }
+  var toate = titluri.concat(elemente);
+  var vede = new IntersectionObserver(function (l) {
+    l.forEach(function (x) {
+      var sus = x.boundingClientRect.bottom < 0;
+      if (!x.isIntersecting && !sus) return;
+      vede.unobserve(x.target);
+      arata(x.target, sus);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  R.classList.add('gata');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { toate.forEach(function (e) { vede.observe(e); }); }); });
+  addEventListener('beforeprint', function () { toate.forEach(function (e) { vede.unobserve(e); curata(e); }); });
+})();
