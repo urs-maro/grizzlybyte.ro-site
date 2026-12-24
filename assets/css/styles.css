@@ -110,3 +110,7 @@ footer a{color:var(--text)}
 .anim .vazut .cuvant{opacity:1;transform:none;transition:opacity .6s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}
 @media print{.anim .ascuns,.anim .cuvant{opacity:1!important;transform:none!important}}
 .verde{color:var(--accent);margin-left:.08em}
+.replica{color:var(--text);font:700 clamp(1.35rem,2.4vw,1.65rem)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 1.5rem;text-wrap:balance}
+.replica-intro{display:block;color:#c62f2c;font:600 1rem/1.5 Inter,sans-serif;margin-bottom:.35rem}
+.replica-text{background:linear-gradient(transparent 52%,#ff7a00 52%,#ff7a00 97%,transparent 97%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(color-gamut:p3){.replica-text{background-image:linear-gradient(transparent 52%,color(display-p3 1 .46 0) 52%,color(display-p3 1 .46 0) 97%,transparent 97%)}}
