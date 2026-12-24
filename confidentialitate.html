@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/Inter.css">
     <link rel="stylesheet" href="assets/css/Inter%20Tight.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=1.6">
+    <link rel="stylesheet" href="assets/css/styles.css?v=1.7">
 </head>
 
 <body>
@@ -20,6 +20,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   document.documentElement.classList.add('anim');
   setTimeout(function () { document.documentElement.classList.add('gata'); }, 2000);
 }
+// ecranul de sărbători, doar pe prima pagină: 20 decembrie - 7 ianuarie, când vizitatorul vine din afara site-ului
+(function () {
+  var d = new Date(), zi = (d.getMonth() + 1) * 100 + d.getDate();
+  if ((zi >= 1220 || zi <= 107) && !location.hash && document.referrer.indexOf(location.origin + '/') !== 0) document.documentElement.classList.add('sarbatori');
+})();
 </script>
 <nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
   <div class="container">
@@ -50,7 +55,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </footer>
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="assets/js/site.js?v=1.6"></script>
+    <script src="assets/js/site.js?v=1.7"></script>
 </body>
 
 </html>

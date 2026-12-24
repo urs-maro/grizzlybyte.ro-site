@@ -81,6 +81,30 @@
   }, 5000);
 })();
 
+// ecranul de sărbători: stă 3 secunde după ce s-a încărcat poza; clic, scroll sau o tastă îl închide
+(function () {
+  var m = document.getElementById('mos');
+  if (!m || getComputedStyle(m).display === 'none') return;
+  var gata = false, pornit = false, poza = new Image();
+  function inchide() {
+    if (gata) return;
+    gata = true;
+    m.classList.add('pleaca');
+    document.dispatchEvent(new Event('mos-gata'));
+    setTimeout(function () { m.remove(); }, 550);
+  }
+  function porneste() {
+    if (pornit) return;
+    pornit = true;
+    setTimeout(inchide, 3000);
+  }
+  document.mosActiv = true;
+  poza.onload = porneste;
+  poza.src = getComputedStyle(m.querySelector('.foto-mos')).backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
+  setTimeout(porneste, 1500);
+  ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (e) { addEventListener(e, inchide, { passive: true }); });
+})();
+
 // Animațiile la încărcare și la scroll: fiecare element apare o singură dată.
 (function () {
   var R = document.documentElement;
@@ -168,6 +192,7 @@
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   R.classList.add('gata');
-  requestAnimationFrame(function () { requestAnimationFrame(function () { toate.forEach(function (e) { vede.observe(e); }); }); });
+  function incepe() { requestAnimationFrame(function () { requestAnimationFrame(function () { toate.forEach(function (e) { vede.observe(e); }); }); }); }
+  if (document.mosActiv) document.addEventListener('mos-gata', incepe); else incepe();
   addEventListener('beforeprint', function () { toate.forEach(function (e) { vede.unobserve(e); curata(e); }); });
 })();

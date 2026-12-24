@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/Inter.css">
     <link rel="stylesheet" href="assets/css/Inter%20Tight.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=1.6">
+    <link rel="stylesheet" href="assets/css/styles.css?v=1.7">
 </head>
 
 <body>
@@ -20,7 +20,38 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   document.documentElement.classList.add('anim');
   setTimeout(function () { document.documentElement.classList.add('gata'); }, 2000);
 }
+// ecranul de sărbători, doar pe prima pagină: 20 decembrie - 7 ianuarie, când vizitatorul vine din afara site-ului
+(function () {
+  var d = new Date(), zi = (d.getMonth() + 1) * 100 + d.getDate();
+  if ((zi >= 1220 || zi <= 107) && !location.hash && document.referrer.indexOf(location.origin + '/') !== 0) document.documentElement.classList.add('sarbatori');
+})();
 </script>
+<div id="mos" aria-hidden="true">
+<style>
+#mos{display:none}
+.sarbatori #mos{display:block;position:fixed;inset:0;z-index:2000;overflow:hidden;background:#050f0c;color:#fff;cursor:pointer;animation:mos-iese .5s 8s forwards}
+.sarbatori #mos.pleaca{opacity:0;transition:opacity .5s ease;pointer-events:none}
+#mos .foto-mos{position:absolute;inset:0 auto 0 0;height:100%;aspect-ratio:1600/1150;background:url("assets/img/urs-craciun.webp") 0 0/100% 100%;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
+#mos .ninsoare{position:absolute;left:0;right:0;top:-100%;height:200%;background-size:420px 50vh;animation:mos-ninge 11s linear infinite;background-image:radial-gradient(circle at 33% 78%,rgba(255,255,255,0.85) 0 2.1px,transparent 3.4px),radial-gradient(circle at 50% 80%,rgba(255,255,255,0.85) 0 2.1px,transparent 3.4px),radial-gradient(circle at 77% 11%,rgba(255,255,255,0.85) 0 2.2px,transparent 3.4px),radial-gradient(circle at 63% 36%,rgba(255,255,255,0.85) 0 2.1px,transparent 3.4px),radial-gradient(circle at 27% 94%,rgba(255,255,255,0.85) 0 2.0px,transparent 3.4px),radial-gradient(circle at 73% 63%,rgba(255,255,255,0.85) 0 2.0px,transparent 3.4px),radial-gradient(circle at 22% 32%,rgba(255,255,255,0.85) 0 2.2px,transparent 3.4px),radial-gradient(circle at 69% 52%,rgba(255,255,255,0.85) 0 2.3px,transparent 3.4px),radial-gradient(circle at 88% 11%,rgba(255,255,255,0.85) 0 1.7px,transparent 3.4px)}
+#mos .ninsoare.departe{background-size:290px 50vh;animation-duration:19s;background-image:radial-gradient(circle at 78% 8%,rgba(255,255,255,0.5) 0 1.1px,transparent 2.3px),radial-gradient(circle at 6% 37%,rgba(255,255,255,0.5) 0 1.2px,transparent 2.3px),radial-gradient(circle at 95% 52%,rgba(255,255,255,0.5) 0 1.3px,transparent 2.3px),radial-gradient(circle at 57% 53%,rgba(255,255,255,0.5) 0 1.3px,transparent 2.3px),radial-gradient(circle at 76% 59%,rgba(255,255,255,0.5) 0 1.5px,transparent 2.3px),radial-gradient(circle at 20% 49%,rgba(255,255,255,0.5) 0 1.0px,transparent 2.3px),radial-gradient(circle at 20% 66%,rgba(255,255,255,0.5) 0 1.0px,transparent 2.3px),radial-gradient(circle at 89% 58%,rgba(255,255,255,0.5) 0 1.4px,transparent 2.3px),radial-gradient(circle at 41% 56%,rgba(255,255,255,0.5) 0 1.2px,transparent 2.3px),radial-gradient(circle at 52% 76%,rgba(255,255,255,0.5) 0 1.1px,transparent 2.3px),radial-gradient(circle at 77% 55%,rgba(255,255,255,0.5) 0 1.3px,transparent 2.3px),radial-gradient(circle at 46% 90%,rgba(255,255,255,0.5) 0 1.4px,transparent 2.3px)}
+#mos .text-mos{position:absolute;top:50%;left:max(54%,86vh);right:3%;transform:translateY(-50%);font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05}
+#mos .urare{font-size:clamp(2rem,5.4vw,5.6rem);letter-spacing:-.02em;margin-bottom:.45em}
+#mos .nume-mos{font-size:clamp(1.2rem,2.3vw,2.3rem);color:#c3cbc7}
+#mos .nume-mos b{color:#2fd36b;margin-left:.08em}
+@media(max-aspect-ratio:1/1){
+#mos .foto-mos{width:100%;height:min(66%,124vw);aspect-ratio:auto;background:url("assets/img/urs-craciun-telefon.webp") 30% 20%/cover;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+#mos .text-mos{top:auto;bottom:14%;left:0;right:0;transform:none;text-align:center}
+#mos .urare{font-size:clamp(2rem,10.5vw,5rem)}
+#mos .nume-mos{font-size:clamp(1.2rem,5.4vw,2.6rem)}
+}
+@keyframes mos-ninge{to{transform:translateY(50vh)}}
+@keyframes mos-iese{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#mos .ninsoare{animation:none}}
+@media print{.sarbatori #mos{display:none}}
+</style>
+<div class="foto-mos"></div><div class="ninsoare departe"></div><div class="ninsoare"></div>
+<div class="text-mos"><div class="urare">Sărbători fericite!</div><div class="nume-mos">Grizzly<b>Byte</b> Solutions</div></div>
+</div>
 <nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
   <div class="container">
     <a class="navbar-brand" href="index.html"><img class="sigla" src="assets/img/urs-mic.webp" width="128" height="128" alt=""><span>Grizzly<span class="verde">Byte</span> Solutions</span></a>
@@ -248,7 +279,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </footer>
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="assets/js/site.js?v=1.6"></script>
+    <script src="assets/js/site.js?v=1.7"></script>
 </body>
 
 </html>
