@@ -23,11 +23,30 @@
 {
   const ADRESA = 'https://formular.grizzlybyte.ro/';
   const f = document.getElementById('formular'), stare = document.getElementById('stare');
+  // cine alege un buget trebuie să bifeze și la ce aplicație s-a gândit
+  if (f) {
+    const bife = f.querySelectorAll('[name=interes]'), nota = document.getElementById('interes-nota');
+    const verifica = () => {
+      const cere = f.buget.value !== '';
+      nota.textContent = cere ? '(alege cel puțin una)' : '(opțional, poți bifa mai multe)';
+      bife[0].setCustomValidity(cere && ![...bife].some(b => b.checked) ? 'Ai ales un buget. Bifează și la ce aplicație te-ai gândit.' : '');
+    };
+    f.addEventListener('change', verifica);
+    f.addEventListener('reset', () => setTimeout(verifica));
+    verifica(); // browserul poate păstra bugetul ales după reîncărcare
+  }
   if (f) f.addEventListener('submit', async e => {
     e.preventDefault();
     const buton = f.querySelector('button[type=submit]');
     if (buton.disabled) return;
     const date = Object.fromEntries(new FormData(f));
+    // soluțiile bifate și bugetul pleacă în mesaj, ca primele rânduri; programul din Cloudflare rămâne neschimbat
+    const interes = new FormData(f).getAll('interes'), sus = [];
+    if (interes.length) sus.push('Interesat de: ' + interes.join('; '));
+    if (date.buget) sus.push('Buget orientativ: ' + date.buget);
+    if (sus.length) date.mesaj = sus.join('\n') + '\n\n' + date.mesaj;
+    delete date.interes;
+    delete date.buget;
     date.durata = Math.round(performance.now());
     date.pagina = location.pathname;
     buton.disabled = true;

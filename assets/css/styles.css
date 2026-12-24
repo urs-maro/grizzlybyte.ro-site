@@ -11,7 +11,7 @@ h3{font-size:1.45rem}
 .sters{color:var(--sters)}
 .lat{max-width:62ch}
 .contact :is(a,button):focus-visible{outline:3px solid var(--pe-accent);outline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 .navbar{background:var(--fond);border-bottom:1px solid var(--linie)}
 .navbar-brand{font-family:"Inter Tight",Inter,sans-serif;font-weight:700}
@@ -24,8 +24,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;
 
 .calc{background:var(--accent);color:var(--pe-accent)}
 :is(.calc,.contact) label{font-weight:600;font-size:.95rem;margin-bottom:.3rem}
-:is(.calc,.contact) :is(input,textarea){width:100%;min-height:48px;font-size:1.1rem;padding:.4rem .8rem;border:2px solid var(--pe-accent);border-radius:6px;background:#fff;color:var(--pe-accent);color-scheme:light}
-:is(.calc,.contact) :is(input,textarea):focus-visible{outline-color:var(--pe-accent)}
+:is(.calc,.contact) :is(input,textarea,select){width:100%;min-height:48px;font-size:1.1rem;padding:.4rem .8rem;border:2px solid var(--pe-accent);border-radius:6px;background:#fff;color:var(--pe-accent);color-scheme:light}
+:is(.calc,.contact) :is(input,textarea,select):focus-visible{outline-color:var(--pe-accent)}
 .suma{font:700 clamp(2.7rem,7.5vw,5rem)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 
 .produs{padding-block:clamp(2.5rem,6vw,4.5rem);border-top:1px solid var(--linie)}
@@ -114,3 +114,10 @@ footer a{color:var(--text)}
 .replica-intro{display:block;color:#c62f2c;font:600 1rem/1.5 Inter,sans-serif;margin-bottom:.35rem}
 .replica-text{background:linear-gradient(transparent 52%,#ff7a00 52%,#ff7a00 97%,transparent 97%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(color-gamut:p3){.replica-text{background-image:linear-gradient(transparent 52%,color(display-p3 1 .46 0) 52%,color(display-p3 1 .46 0) 97%,transparent 97%)}}
+.interes legend{font-size:1rem;font-weight:600;float:none;margin-bottom:.5rem}
+.interes .bife{display:grid;gap:.5rem 1rem}
+@media(min-width:576px){.interes .bife{grid-template-columns:1fr 1fr}}
+.contact .interes label{display:flex;align-items:center;gap:.6rem;min-height:48px;margin:0;padding:.4rem .8rem;border:2px solid var(--pe-accent);border-radius:6px;background:#fff;color:var(--pe-accent);line-height:1.25;cursor:pointer}
+.contact .interes input{width:1.25rem;height:1.25rem;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--pe-accent)}
+.contact .interes label:focus-within{outline:3px solid var(--pe-accent);outline-offset:3px}
+.contact .interes input:focus-visible{outline:0}
