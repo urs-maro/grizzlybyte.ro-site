@@ -121,3 +121,16 @@ footer a{color:var(--text)}
 .contact .interes input{width:1.25rem;height:1.25rem;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--pe-accent)}
 .contact .interes label:focus-within{outline:3px solid var(--pe-accent);outline-offset:3px}
 .contact .interes input:focus-visible{outline:0}
+.articol h1{font-size:clamp(2rem,4.5vw,3.1rem);margin-bottom:1.5rem}
+.articol li{margin-bottom:.45rem}
+.tabel{overflow-x:auto;margin:1.25rem 0}
+.tabel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabel :is(th,td){padding:.65rem .75rem .65rem 0;border-bottom:1px solid #cfd8d2;text-align:left;font-weight:400}
+.tabel thead th{font-weight:600;border-bottom:2px solid var(--accent)}
+.tabel :is(td,thead th:last-child){text-align:right;font-weight:600}
+.tabel :is(th,td):last-child{padding-right:0}
+.tabel-text table{min-width:520px}
+.tabel-text :is(td,thead th:last-child){text-align:left;font-weight:400}
+.tabel-text thead th:last-child{font-weight:600}
+.tabel-text :is(th,td){vertical-align:top;padding-right:1.25rem}
+.tabel-text tbody th{font-weight:600}

@@ -10,6 +10,13 @@ Contact: contact@grizzlybyte.ro
 - [Instrucțiuni de lucru digitale](https://grizzlybyte.ro/instructiuni-de-lucru.html): Instrucțiuni de lucru, de control și criterii de acceptanță pe tabletă, la fiecare post, mereu în versiunea valabilă.
 - [Ecrane informative (digital signage)](https://grizzlybyte.ro/signage.html): Ecrane informative pentru hală, recepție și cantină, administrate din birou: poze, filme, prezentări, pagini web și rapoarte Power BI.
 
+## Articole
+
+- [Cum calculezi OEE la o mașină de injecție, cu un exemplu în cifre](https://grizzlybyte.ro/cum-calculezi-oee.html): Formula OEE explicată pe o tură de 480 de minute: disponibilitate, performanță, calitate, piesele pierdute și greșelile care strică cifra.
+- [Cât te costă o oră de utilaj oprit și cum o calculezi](https://grizzlybyte.ro/cost-ora-utilaj-oprit.html): Cum calculezi costul unei ore de oprire, cu exemplu în lei: când pierzi marja, când plătești doar recuperarea și ce greșeli umflă cifra.
+- [Instrucțiuni de lucru pe hârtie sau pe tabletă: ce se schimbă la audit](https://grizzlybyte.ro/instructiuni-hartie-sau-tableta.html): Ce caută auditorul la post, ce se schimbă când treci de la hârtie la tabletă, când hârtia e de ajuns și ce nu rezolvă tableta.
+- [Ce pui pe televizoarele din fabrică, ca oamenii să se uite la ele](https://grizzlybyte.ro/ce-pui-pe-ecranele-din-fabrica.html): Ce conținut merge în hală, cantină, recepție și vestiar, cât de mari trebuie să fie literele și ce să nu pui.
+
 ## Întrebări frecvente
 
 ### Despre firmă

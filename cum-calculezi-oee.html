@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="ro">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Cum calculezi OEE: exemplu la o mașină de injecție | GrizzlyByte</title>
+    <meta name="description" content="Formula OEE explicată pe o tură de 480 de minute: disponibilitate, performanță, calitate, piesele pierdute și greșelile care strică cifra.">
+    <link rel="icon" type="image/webp" sizes="685x685" href="assets/img/avatar.webp">
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/Inter.css">
+    <link rel="stylesheet" href="assets/css/Inter%20Tight.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=1.9">
+    <!--seo-->
+    <link rel="canonical" href="https://grizzlybyte.ro/cum-calculezi-oee.html">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="GrizzlyByte Solutions">
+    <meta property="og:locale" content="ro_RO">
+    <meta property="og:title" content="Cum calculezi OEE: exemplu la o mașină de injecție | GrizzlyByte">
+    <meta property="og:description" content="Formula OEE explicată pe o tură de 480 de minute: disponibilitate, performanță, calitate, piesele pierdute și greșelile care strică cifra.">
+    <meta property="og:url" content="https://grizzlybyte.ro/cum-calculezi-oee.html">
+    <meta property="og:image" content="https://grizzlybyte.ro/assets/img/grizzlybyte-solutions.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Urs grizzly cu căști și numele GrizzlyByte Solutions">
+    <meta name="twitter:card" content="summary_large_image">
+    <!--/seo-->
+</head>
+
+<body>
+<script>
+// pregătește animațiile; dacă ceva nu merge, pagina apare oricum după 2 secunde
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('anim');
+  setTimeout(function () { document.documentElement.classList.add('gata'); }, 2000);
+}
+// ecranul de sărbători, doar pe prima pagină: 20 decembrie - 7 ianuarie, când vizitatorul vine din afara site-ului
+(function () {
+  var d = new Date(), zi = (d.getMonth() + 1) * 100 + d.getDate();
+  if ((zi >= 1220 || zi <= 107) && !location.hash && document.referrer.indexOf(location.origin + '/') !== 0) document.documentElement.classList.add('sarbatori');
+})();
+</script>
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><img class="sigla" src="assets/img/urs-mic.webp" width="128" height="128" alt=""><span>Grizzly<span class="verde">Byte</span> Solutions</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meniu" aria-controls="meniu" aria-expanded="false" aria-label="Deschide meniul"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="meniu">
+      <ul class="navbar-nav ms-auto me-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html#calculator">Cât pierzi</a></li>
+        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Soluții</a>
+          <div class="dropdown-menu"><a class="dropdown-item" href="oee-radar.html">Monitorizarea utilajelor (OEE și TEEP)</a><a class="dropdown-item" href="instructiuni-de-lucru.html">Instrucțiuni de lucru digitale</a><a class="dropdown-item" href="signage.html">Ecrane informative (digital signage)</a></div></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#pilot">Pilot</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#intrebari">Întrebări</a></li>
+        <li class="nav-item"><a class="nav-link" href="articole.html">Articole</a></li>
+      </ul>
+      <a class="btn btn-primary" href="index.html#contact">Vreau o demonstrație</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="banda"><div class="container"><div class="text-lung articol"><p class="nota mb-2"><a class="text-reset" href="articole.html">Articole</a> / Decembrie 2026</p><h1>Cum calculezi OEE la o mașină de injecție, cu un exemplu în cifre</h1><p>OEE se calculează înmulțind trei procente: disponibilitatea, performanța și calitatea. În exemplul de mai jos, o mașină de injecție care pare că a mers bine toată tura ajunge la 77,7%.</p><h2 class="titlu-text">Formula</h2><ul><li>Disponibilitatea = timpul în care a mers ÷ timpul programat</li><li>Performanța = ciclurile făcute ÷ ciclurile posibile în timpul în care a mers</li><li>Calitatea = piesele bune ÷ piesele făcute</li></ul><p>OEE = disponibilitatea × performanța × calitatea.</p><h2 class="titlu-text">Datele turei</h2><p>Cifrele sunt un exemplu. Pentru simplitate, matrița are un singur cuib, deci un ciclu înseamnă o piesă.</p><div class="tabel"><table><thead><tr><th scope="col">Ce știm</th><th scope="col">Valoare</th></tr></thead><tbody><tr><th scope="row">Durata turei</th><td>480 de minute</td></tr><tr><th scope="row">Pauză planificată</th><td>30 de minute</td></tr><tr><th scope="row">Opriri, adunate</th><td>54 de minute</td></tr><tr><th scope="row">Ciclul ideal</th><td>30 de secunde</td></tr><tr><th scope="row">Piese făcute</th><td>713</td></tr><tr><th scope="row">Rebuturi</th><td>14</td></tr></tbody></table></div><h2 class="titlu-text">Calculul, pas cu pas</h2><ul><li>Timp programat: 480 − 30 = 450 de minute</li><li>Timp în care a mers: 450 − 54 = 396 de minute</li><li>Disponibilitate: 396 ÷ 450 = 88%</li><li>Cicluri posibile în 396 de minute: 23.760 de secunde ÷ 30 = 792</li><li>Performanță: 713 ÷ 792 = 90%</li><li>Calitate: 699 piese bune ÷ 713 = 98%</li><li>OEE: 88% × 90% × 98% = 77,7%, calculat cu valorile nerotunjite</li></ul><p>Verificarea se face într-un singur rând: 699 de piese bune × 30 de secunde, împărțit la 27.000 de secunde programate. Rezultatul e tot 77,7%.</p><h2 class="titlu-text">Unde s-au dus piesele</h2><p>În 450 de minute puteau ieși 900 de piese. Au ieșit 699 bune. Lipsesc 201:</p><div class="tabel"><table><thead><tr><th scope="col">Cauza</th><th scope="col">Piese pierdute</th></tr></thead><tbody><tr><th scope="row">Opriri</th><td>108</td></tr><tr><th scope="row">Mers mai lent decât ciclul ideal</th><td>79</td></tr><tr><th scope="row">Rebuturi</th><td>14</td></tr></tbody></table></div><p>Tabelul acesta e mai util decât procentul. Dacă te uiți doar la rebuturi, aici vezi 14 piese din cele 201 pierdute.</p><h2 class="titlu-text">Greșelile care strică cifra</h2><ul><li>Ciclul ideal e luat din media ultimelor luni. Atunci performanța iese mereu bună, pentru că mașina se compară cu ea însăși. Folosește ciclul validat pentru reper.</li><li>Opririle scurte nu sunt notate. Nu dispar, ci apar ca mers lent, iar cauza lor se pierde.</li><li>Schimbarea matriței e scoasă din calcul. Dacă mașina era programată să producă, e timp pierdut și trebuie să se vadă.</li><li>Un cuib blocat trece neobservat. Mașina face cicluri normale, dar scoate mai puține piese.</li><li>OEE pe hală e media procentelor. O mașină care a mers o oră nu poate cântări cât una care a mers toată tura. Adună întâi timpii și piesele, apoi împarte.</li></ul><h2 class="titlu-text">Dar TEEP?</h2><p>TEEP folosește același calcul, dar împarte la toate cele 24 de ore. Dacă mașina din exemplu lucrează doar tura aceasta, TEEP este 24,3%. OEE îți spune cât de bine folosești timpul programat, iar TEEP cât loc mai ai înainte să cumperi alt utilaj.</p><h2 class="titlu-text">De unde iei datele</h2><p>Pentru început ajunge o foaie: o singură mașină, o săptămână, cu ora fiecărei opriri și motivul ei. Vei afla repede care date lipsesc.</p><p>Pe termen lung, partea grea nu e formula, ci notarea opririlor. Un sistem de monitorizare ia semnalul de ciclu direct de la mașină, deci numărul de cicluri și opririle se înregistrează singure. Operatorul alege doar motivul.</p><p>Soluția noastră calculează acum disponibilitatea și performanța. Rebuturile nu se înregistrează încă, așa că procentul pe care îl arată nu include calitatea. Îți spunem asta de la început, ca să nu compari cifre diferite.</p><p><a class="legatura" href="oee-radar.html">Vezi cum funcționează monitorizarea utilajelor</a></p><h2 class="titlu-text">Citește și</h2><ul><li><a class="text-reset" href="cost-ora-utilaj-oprit.html">Cât te costă o oră de utilaj oprit și cum o calculezi</a></li><li><a class="text-reset" href="instructiuni-hartie-sau-tableta.html">Instrucțiuni de lucru pe hârtie sau pe tabletă: ce se schimbă la audit</a></li><li><a class="text-reset" href="ce-pui-pe-ecranele-din-fabrica.html">Ce pui pe televizoarele din fabrică, ca oamenii să se uite la ele</a></li></ul></div></div></section><section class="pilot banda"><div class="container"><h2>Vrei cifrele tale, nu un exemplu?</h2><p class="lat my-4">Începem cu câteva utilaje și vezi opririle din hala ta.</p><a class="btn btn-primary" href="index.html#contact">Discutăm un pilot</a></div></section>
+
+</main>
+
+<footer class="py-4">
+  <div class="container d-flex flex-wrap justify-content-between gap-3">
+    <div><div class="fw-bold">GrizzlyByte Solutions</div><div class="mic-subsol">CREȚU I.P. IONUȚ ÎNTREPRINDERE INDIVIDUALĂ</div><div class="mic-subsol">CUI 55557417, Registrul Comerțului F2026043109007</div><a href="mailto:contact@grizzlybyte.ro">contact@grizzlybyte.ro</a></div>
+    <div class="d-flex flex-wrap gap-3"><a href="oee-radar.html">Monitorizarea utilajelor</a><a href="instructiuni-de-lucru.html">Instrucțiuni de lucru</a><a href="signage.html">Ecrane informative</a><a href="articole.html">Articole</a><a href="confidentialitate.html#firma">Datele firmei</a><a href="confidentialitate.html">Confidențialitate</a></div>
+  </div>
+</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://grizzlybyte.ro/#firma", "name": "GrizzlyByte Solutions", "alternateName": ["GrizzlyByte", "Grizzly Byte Solutions"], "legalName": "CREȚU I.P. IONUȚ ÎNTREPRINDERE INDIVIDUALĂ", "taxID": "55557417", "url": "https://grizzlybyte.ro/", "email": "contact@grizzlybyte.ro", "logo": "https://grizzlybyte.ro/assets/img/avatar.webp", "image": "https://grizzlybyte.ro/assets/img/grizzlybyte-solutions.jpg", "description": "Construiește și implementează soluții software custom pentru fabrici: monitorizarea utilajelor (OEE și TEEP), instrucțiuni de lucru digitale și ecrane informative.", "areaServed": {"@type": "Country", "name": "România"}, "knowsAbout": ["OEE", "TEEP", "Monitorizarea utilajelor", "Instrucțiuni de lucru digitale", "Digital signage", "Digitalizarea producției"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@grizzlybyte.ro", "availableLanguage": "ro"}}, {"@type": "WebSite", "@id": "https://grizzlybyte.ro/#site", "url": "https://grizzlybyte.ro/", "name": "GrizzlyByte Solutions", "inLanguage": "ro", "publisher": {"@id": "https://grizzlybyte.ro/#firma"}}, {"@type": "WebPage", "@id": "https://grizzlybyte.ro/cum-calculezi-oee.html#pagina", "url": "https://grizzlybyte.ro/cum-calculezi-oee.html", "name": "Cum calculezi OEE: exemplu la o mașină de injecție | GrizzlyByte", "description": "Formula OEE explicată pe o tură de 480 de minute: disponibilitate, performanță, calitate, piesele pierdute și greșelile care strică cifra.", "inLanguage": "ro", "isPartOf": {"@id": "https://grizzlybyte.ro/#site"}, "about": {"@id": "https://grizzlybyte.ro/cum-calculezi-oee.html#articol"}}, {"@type": "Article", "@id": "https://grizzlybyte.ro/cum-calculezi-oee.html#articol", "headline": "Cum calculezi OEE la o mașină de injecție, cu un exemplu în cifre", "description": "Formula OEE explicată pe o tură de 480 de minute: disponibilitate, performanță, calitate, piesele pierdute și greșelile care strică cifra.", "inLanguage": "ro", "image": "https://grizzlybyte.ro/assets/img/grizzlybyte-solutions.jpg", "author": {"@id": "https://grizzlybyte.ro/#firma"}, "publisher": {"@id": "https://grizzlybyte.ro/#firma"}, "mainEntityOfPage": {"@id": "https://grizzlybyte.ro/cum-calculezi-oee.html#pagina"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GrizzlyByte Solutions", "item": "https://grizzlybyte.ro/"}, {"@type": "ListItem", "position": 2, "name": "Articole", "item": "https://grizzlybyte.ro/articole.html"}, {"@type": "ListItem", "position": 3, "name": "Cum calculezi OEE la o mașină de injecție, cu un exemplu în cifre", "item": "https://grizzlybyte.ro/cum-calculezi-oee.html"}]}]}</script>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/site.js?v=1.9"></script>
+</body>
+
+</html>
