@@ -1,0 +1,5 @@
+# Toate motoarele de căutare și asistenții AI pot citi site-ul
+User-agent: *
+Allow: /
+
+Sitemap: https://grizzlybyte.ro/sitemap.xml
