@@ -134,3 +134,4 @@ footer a{color:var(--text)}
 .tabel-text thead th:last-child{font-weight:600}
 .tabel-text :is(th,td){vertical-align:top;padding-right:1.25rem}
 .tabel-text tbody th{font-weight:600}
+.calc .row{align-items:flex-end}
