@@ -71,7 +71,42 @@
   });
 }
 
-// prima pagină: televizorul trece lin între starea mașinilor și graficul turei (se oprește după un minut)
+// prima pagină: panoul de hală. Mașina 7 stă, vizitatorul alege motivul, apoi o repornește.
+(function () {
+  var p = document.getElementById('post7');
+  if (!p) return;
+  var ceas = document.getElementById('post7-ceas'), stare = document.getElementById('post7-stare'), butoane = document.getElementById('post7-butoane');
+  var alegeri = butoane.innerHTML, sec = 20 * 60 + 14, cicluri = 868, mod = 'oprit';
+  var doua = function (n) { return (n < 10 ? '0' : '') + n; };
+  function scrie() { ceas.textContent = mod === 'pornit' ? cicluri : doua(Math.floor(sec / 60)) + ':' + doua(sec % 60); }
+  function pune(nou, text, html) {
+    p.classList.remove(mod);
+    mod = nou;
+    p.classList.add(mod);
+    stare.textContent = text;
+    butoane.innerHTML = html;
+    scrie();
+  }
+  butoane.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.motiv) pune('stiut', 'Stă: ' + b.dataset.motiv.toLowerCase() + '. Acum se vede pe toate ecranele, iar motivul intră în raportul turei.', '<button type="button" data-pas="porneste">Repornește mașina</button>');
+    else if (b.dataset.pas === 'porneste') pune('pornit', 'Produce din nou. Oprirea rămâne în raport, cu durată și motiv.', '<button type="button" data-pas="iar">Ia-o de la capăt</button>');
+    else { sec = 20 * 60 + 14; pune('oprit', 'Stă. Fără motiv.', alegeri); }
+    butoane.querySelector('button').focus({ preventScroll: true });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var vecini = document.querySelectorAll('.panou .post.ok .post-cicluri'), n = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    n++;
+    if (mod === 'pornit') { if (n % 4 === 0) cicluri++; } else sec++;
+    scrie();
+    if (n % 3 === 0) { var v = vecini[(n * 7) % vecini.length]; v.textContent = (Number(v.textContent.replace('.', '')) + 1).toLocaleString('ro-RO', { useGrouping: 'always' }); }
+  }, 1000);
+})();
+
+// monitorizarea utilajelor: televizorul trece lin între starea mașinilor și graficul turei (se oprește după un minut)
 (function () {
   var s = document.querySelector('.strat-doi');
   if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -131,16 +166,16 @@
 
   // restul: texte, liste, carduri, imagini
   var grupuri = [
-    [tot('.erou .col-lg-5 > :not(h1), .erou-produs .col-lg-5 > :not(h1)'), 310],
-    [tot('.erou .scena, .erou-produs .rama:not(.telefon), .erou .nota, .erou-produs .nota').filter(function (e) { return !e.parentElement.closest('.scena') || e.classList.contains('scena'); }), 240],
+    [tot('.erou .intro > *, .erou-produs .col-lg-5 > :not(h1)'), 310],
+    [tot('.erou .panou, .erou-produs .rama:not(.telefon), .erou .nota, .erou-produs .nota').filter(function (e) { return !e.parentElement.closest('.scena') || e.classList.contains('scena'); }), 240],
     [tot('.erou-produs .scena'), 240],
-    [tot('main section:not(.contact) :is(p,h3,.rama,.mozaic,.legatura,.btn,.versiune,.rand,.strat,.flux > li,.pasi > li,.produs li,.accordion-item,.calc .col-6,.calc .col-12)'), 0]
+    [tot('main section:not(.contact) :is(p,h3,.rama,.mozaic,.legatura,.btn,.versiune,.rand,.strat,.flux > li,.pasi > li,.produs li,.accordion-item,.calc .col-6,.calc .col-12,.pierdere)'), 0]
   ];
   var elemente = [];
   grupuri.forEach(function (g) {
     g[0].forEach(function (e) {
       if (e.closest('.text-lung') || elemente.indexOf(e) >= 0) return;
-      if (e.parentElement.closest('.strat,.accordion-item,.mozaic,.scena,.flux > li,.pasi > li')) return;
+      if (e.parentElement.closest('.strat,.accordion-item,.mozaic,.scena,.pierdere,.flux > li,.pasi > li')) return;
       e.intarziere = g[1];
       elemente.push(e);
     });
@@ -173,7 +208,7 @@
   function arata(e, deodata) {
     if (deodata) { curata(e); return; }
     e.classList.add('vazut');
-    if (e === suma) numara();
+    if (suma && e.contains(suma)) numara();
     var d = e.simplu ? 1900 : 1100 + parseFloat(e.style.transitionDelay || 0);
     setTimeout(function () { curata(e); }, d);
   }
