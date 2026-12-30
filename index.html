@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/Inter.css">
     <link rel="stylesheet" href="assets/css/Inter%20Tight.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=2.0">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2.1">
     <!--seo-->
     <link rel="canonical" href="https://grizzlybyte.ro/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -69,18 +69,17 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 </div>
 <nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="light">
   <div class="container">
-    <a class="navbar-brand" href="index.html"><img class="sigla" src="assets/img/urs-mic.webp" width="128" height="128" alt=""><span>Grizzly<span class="verde">Byte</span> Solutions</span></a>
+    <a class="navbar-brand" href="index.html"><img class="sigla" src="assets/img/urs-mic.webp" width="128" height="128" alt=""><span>GrizzlyByte Solutions</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meniu" aria-controls="meniu" aria-expanded="false" aria-label="Deschide meniul"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="meniu">
       <ul class="navbar-nav ms-auto me-lg-3">
         <li class="nav-item"><a class="nav-link" href="index.html#calculator">Cât pierzi</a></li>
         <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Soluții</a>
           <div class="dropdown-menu"><a class="dropdown-item" href="oee-radar.html">Monitorizarea utilajelor (OEE și TEEP)</a><a class="dropdown-item" href="instructiuni-de-lucru.html">Instrucțiuni de lucru digitale</a><a class="dropdown-item" href="signage.html">Ecrane informative (digital signage)</a></div></li>
-        <li class="nav-item"><a class="nav-link" href="index.html#pilot">Pilot</a></li>
         <li class="nav-item"><a class="nav-link" href="index.html#intrebari">Întrebări</a></li>
         <li class="nav-item"><a class="nav-link" href="articole.html">Articole</a></li>
       </ul>
-      <a class="btn btn-primary" href="#contact">Vreau o demonstrație</a>
+      <a class="btn btn-dark" href="#contact">Vreau o demonstrație</a>
     </div>
   </div>
 </nav>
@@ -90,19 +89,20 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   <div class="container">
     <h1>Mașina 7 stă de 20 de minute. Cine știe de ce?</h1>
     <div class="intro">
-      <div>
-        <p class="lead mb-3">Vezi pe loc ce mașină stă și de ce. Dai fiecărui post instrucțiunea corectă. Pui informația pe ecrane, unde o vede toată lumea.</p>
-        <p class="mb-0">Construim soluții custom pentru fabrica ta și ne ocupăm noi de implementare.</p>
-      </div>
-      <div class="d-flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="#contact">Vreau o demonstrație</a>
-        <a class="btn btn-outline-dark" href="#calculator">Calculează cât pierzi</a>
-      </div>
+      <p class="lead mb-0">Vezi pe loc ce mașină stă și de ce. Construim soluția pentru fabrica ta și o punem noi în funcțiune.</p>
+      <a class="btn btn-primary" href="#calculator">Calculează cât pierzi</a>
     </div>
     <div class="panou" id="panou"><div class="post ok"><span class="post-nume">Mașina 1</span><span class="post-cicluri">1.204</span><span class="post-stare">Produce</span></div><div class="post ok"><span class="post-nume">Mașina 2</span><span class="post-cicluri">986</span><span class="post-stare">Produce</span></div><div class="post oprit" id="post7"><span class="post-nume">Mașina 7</span><span class="post-ceas" id="post7-ceas">20:14</span><span class="post-stare" id="post7-stare" aria-live="polite">Stă. Fără motiv.</span><span class="post-butoane" id="post7-butoane"><button type="button" data-motiv="Lipsă material">Lipsă material</button><button type="button" data-motiv="Defect mecanic">Defect mecanic</button><button type="button" data-motiv="Schimbare matriță">Schimbare matriță</button></span></div><div class="post ok"><span class="post-nume">Mașina 3</span><span class="post-cicluri">1.130</span><span class="post-stare">Produce</span></div><div class="post lent"><span class="post-nume">Mașina 4</span><span class="post-cicluri">742</span><span class="post-stare">Merge lent</span></div><div class="post ok"><span class="post-nume">Mașina 5</span><span class="post-cicluri">1.058</span><span class="post-stare">Produce</span></div><div class="post ok"><span class="post-nume">Mașina 6</span><span class="post-cicluri">873</span><span class="post-stare">Produce</span></div><div class="post ok"><span class="post-nume">Mașina 8</span><span class="post-cicluri">1.311</span><span class="post-stare">Produce</span></div><div class="post ok"><span class="post-nume">Mașina 9</span><span class="post-cicluri">640</span><span class="post-stare">Produce</span></div><div class="post ok"><span class="post-nume">Mașina 10</span><span class="post-cicluri">1.187</span><span class="post-stare">Produce</span></div><div class="post lent"><span class="post-nume">Mașina 11</span><span class="post-cicluri">702</span><span class="post-stare">Merge lent</span></div><div class="post ok"><span class="post-nume">Mașina 12</span><span class="post-cicluri">995</span><span class="post-stare">Produce</span></div></div>
-    <p class="nota mt-2 mb-0">Panou demonstrativ, cu date inventate. Alege un motiv la mașina 7 și vezi ce se schimbă.</p>
+    <p class="nota mt-2 mb-0">Exemplu, cu date demonstrative. Alege un motiv și vezi ce se întâmplă.</p>
   </div>
 </header>
+
+<section class="solutii" id="solutii">
+  <div class="container">
+    <h2>Trei soluții, făcute pentru fabrica ta</h2>
+    <div class="row g-4"><div class="col-md-4"><div class="rama foto carton"><img src="assets/img/foto-hala.webp" width="1600" height="1022" alt="Televizor în hală cu starea fiecărei mașini"></div><h3 class="titlu-carton"><a href="oee-radar.html">Monitorizarea utilajelor</a></h3></div><div class="col-md-4"><div class="rama foto carton"><img src="assets/img/foto-post.webp" width="1500" height="1369" alt="Tabletă cu instrucțiunea de lucru, la postul operatorului"></div><h3 class="titlu-carton"><a href="instructiuni-de-lucru.html">Instrucțiuni de lucru digitale</a></h3></div><div class="col-md-4"><div class="rama foto carton"><img src="assets/img/foto-receptie.webp" width="1600" height="900" alt="Televizor la recepția fabricii, cu mesaj de bun venit"></div><h3 class="titlu-carton"><a href="signage.html">Ecrane informative</a></h3></div></div>
+  </div>
+</section>
 
 <section class="calc banda" id="calculator">
   <div class="container">
@@ -122,7 +122,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <div class="pierdere"><p class="mb-2 fw-semibold">Pierzi în fiecare lună</p>
         <p class="suma" id="suma">39.375 lei</p>
         <p class="fs-5">adică <span class="fw-bold" id="ore">262,5</span> ore de utilaj oprit.</p>
-        <p class="fs-5 mb-0">Un singur minut recuperat pe tură, la fiecare utilaj, înseamnă <span class="fw-bold" id="minut">3.938 lei</span> pe lună.</p></div>
+        <p class="fs-5 mb-0">Un singur minut recuperat pe tură, la fiecare utilaj, înseamnă <span class="fw-bold" id="minut">3.938 lei</span> pe lună.</p><a class="btn btn-light mt-4" id="cere-oferta" href="#contact">Vreau o ofertă pentru cifrele mele</a></div>
       </div>
     </div>
   </div>
@@ -148,8 +148,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
           <a class="legatura" href="oee-radar.html">Vezi monitorizarea utilajelor în detaliu</a>
         </div>
         <div class="col-lg-7">
-          <div class="scena"><div class="rama foto"><img src="assets/img/foto-hala.webp" width="1600" height="1022" alt="Televizor cu starea utilajelor, într-o hală cu mașini de injecție: pe rând, starea mașinilor și graficul turei"><img class="strat-doi" src="assets/img/foto-hala-gantt.webp" width="1600" height="1022" alt=""></div><div class="rama telefon"><img src="assets/img/oee-motiv.webp" width="640" height="1313" alt="Aplicația de monitorizare pe telefon: operatorul alege motivul opririi"></div></div>
-          <p class="nota mt-3 mb-0">Imagine ilustrativă, cu capturi reale din aplicație. Datele sunt demonstrative.</p>
+          <div class="rama tv-rama"><img src="assets/img/oee-gantt.webp" width="1600" height="900" alt="Graficul turei în aplicația de monitorizare: când a produs, când a mers lent și când a stat fiecare mașină"></div>
+          <p class="nota mt-2 mb-0">Captură reală din aplicație, cu date demonstrative.</p>
         </div>
       </div>
     </div>
@@ -299,7 +299,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 </footer>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://grizzlybyte.ro/#firma", "name": "GrizzlyByte Solutions", "alternateName": ["GrizzlyByte", "Grizzly Byte Solutions"], "legalName": "CREȚU I.P. IONUȚ ÎNTREPRINDERE INDIVIDUALĂ", "taxID": "55557417", "url": "https://grizzlybyte.ro/", "email": "contact@grizzlybyte.ro", "logo": "https://grizzlybyte.ro/assets/img/avatar.webp", "image": "https://grizzlybyte.ro/assets/img/grizzlybyte-solutions.jpg", "description": "Construiește și implementează soluții software custom pentru fabrici: monitorizarea utilajelor (OEE și TEEP), instrucțiuni de lucru digitale și ecrane informative.", "areaServed": {"@type": "Country", "name": "România"}, "knowsAbout": ["OEE", "TEEP", "Monitorizarea utilajelor", "Instrucțiuni de lucru digitale", "Digital signage", "Digitalizarea producției"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@grizzlybyte.ro", "availableLanguage": "ro"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://grizzlybyte.ro/oee-radar.html#serviciu", "name": "Monitorizarea utilajelor (OEE și TEEP)", "url": "https://grizzlybyte.ro/oee-radar.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://grizzlybyte.ro/instructiuni-de-lucru.html#serviciu", "name": "Instrucțiuni de lucru digitale", "url": "https://grizzlybyte.ro/instructiuni-de-lucru.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": "https://grizzlybyte.ro/signage.html#serviciu", "name": "Ecrane informative (digital signage)", "url": "https://grizzlybyte.ro/signage.html"}}]}, {"@type": "WebSite", "@id": "https://grizzlybyte.ro/#site", "url": "https://grizzlybyte.ro/", "name": "GrizzlyByte Solutions", "inLanguage": "ro", "publisher": {"@id": "https://grizzlybyte.ro/#firma"}}, {"@type": "WebPage", "@id": "https://grizzlybyte.ro/#pagina", "url": "https://grizzlybyte.ro/", "name": "Soluții software pentru fabrici și producție | GrizzlyByte Solutions", "description": "Soluții software custom pentru fabrici: monitorizarea utilajelor (OEE și TEEP), instrucțiuni de lucru pe tabletă și ecrane informative, implementate de noi.", "inLanguage": "ro", "isPartOf": {"@id": "https://grizzlybyte.ro/#site"}, "about": {"@id": "https://grizzlybyte.ro/#firma"}}, {"@type": "FAQPage", "@id": "https://grizzlybyte.ro/#intrebari-raspunsuri", "inLanguage": "ro", "mainEntity": [{"@type": "Question", "name": "Merge și cu utilaje mai vechi?", "acceptedAnswer": {"@type": "Answer", "text": "Monitorizarea are nevoie de un semnal electric la fiecare ciclu, nu de un utilaj nou. Merge la injecție, termoformare, prese, ambalare, îmbuteliere și oriunde se lucrează în cicluri sau pe bucată. Verificăm semnalul la fața locului, înainte să te angajezi la ceva."}}, {"@type": "Question", "name": "Au operatorii mult de lucru în plus?", "acceptedAnswer": {"@type": "Answer", "text": "Nu. Ciclurile se numără singure. La opririle mai lungi, operatorul alege doar motivul staționării, dintr-o listă: pe telefon, tabletă, PC sau televizor, cu telecomanda. Folosește o aplicație dedicată, furnizată cu întregul sistem. Pe PC se deschide direct în browser."}}, {"@type": "Question", "name": "Ce face GrizzlyByte Solutions?", "acceptedAnswer": {"@type": "Answer", "text": "Construim și implementăm soluții software custom pentru fabrici: monitorizarea utilajelor în timp real (OEE și TEEP), instrucțiuni de lucru digitale pe tabletă și ecrane informative (digital signage). Totul rulează pe un server din fabrica ta."}}, {"@type": "Question", "name": "E un produs gata făcut?", "acceptedAnswer": {"@type": "Answer", "text": "Nu. Pornim de la o bază pe care am construit-o deja, ca să nu plătești totul de la zero, și o adaptăm pentru tine. De instalare, reglaje și pornire ne ocupăm noi."}}, {"@type": "Question", "name": "Unde ajung datele mele?", "acceptedAnswer": {"@type": "Answer", "text": "Rămân la tine, pe un server din rețeaua fabricii. Nu le ținem în cloudul nostru."}}, {"@type": "Question", "name": "Pot începe cu o singură soluție?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Fiecare funcționează singură. Începi cu problema care te costă cel mai mult și adaugi restul când ai nevoie."}}, {"@type": "Question", "name": "Unde lucrați?", "acceptedAnswer": {"@type": "Answer", "text": "În toată România, iar pentru proiectele potrivite și în afara țării. Deplasarea este inclusă în ofertă, deci știi costul înainte să hotărăști."}}, {"@type": "Question", "name": "Cât costă?", "acceptedAnswer": {"@type": "Answer", "text": "Depinde de câte utilaje, posturi sau ecrane vrei să incluzi și de ce trebuie adaptat. Începem cu o discuție scurtă, apoi venim la fața locului să vedem hala. După vizită primești o ofertă pentru soluție și implementare. Plătești o singură dată, fără abonament obligatoriu la noi. Sistemul rămâne al tău și funcționează în continuare. Dacă vrei să ne ocupăm noi de actualizări și de ajutor, ai mentenanță lunară, opțională. Nu plătești licențe suplimentare pentru sistemul de operare al serverului."}}]}]}</script>
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="assets/js/site.js?v=2.0"></script>
+    <script src="assets/js/site.js?v=2.1"></script>
 </body>
 
 </html>

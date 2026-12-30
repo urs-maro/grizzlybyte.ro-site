@@ -19,6 +19,23 @@
   }
 }
 
+// butonul din calculator: duce cifrele în formular, unde clientul le vede și le poate schimba înainte să trimită
+{
+  const b = document.getElementById('cere-oferta'), f = document.getElementById('formular');
+  let pus = '';
+  if (b && f) b.addEventListener('click', () => {
+    const v = id => document.getElementById(id).value, sigur = document.getElementById('suma');
+    const suma = sigur.getAttribute('aria-label') || sigur.textContent;
+    const text = 'Vreau o ofertă pentru monitorizarea utilajelor.\n' +
+      'Utilaje: ' + v('masini') + '\nMinute de oprire pe tură, la un utilaj: ' + v('minute') + '\nTure pe zi: ' + v('ture') +
+      '\nZile lucrate pe lună: ' + v('zile') + '\nCostul unei ore de oprire: ' + v('cost') + ' lei\nPierdere estimată: ' + suma + ' pe lună\n';
+    if (!f.mesaj.value.trim() || f.mesaj.value === pus) f.mesaj.value = pus = text;
+    const bifa = f.querySelector('[name=interes]');
+    if (!bifa.checked) { bifa.checked = true; f.dispatchEvent(new Event('change')); }
+    setTimeout(() => f.nume.focus({ preventScroll: true }), 700);
+  });
+}
+
 // Formularul de contact: trimite mesajul la programul nostru din Cloudflare (folderul „formular”).
 {
   const ADRESA = 'https://formular.grizzlybyte.ro/';
